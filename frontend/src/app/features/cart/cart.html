@@ -1,0 +1,104 @@
+<div class="page">
+  <h1>Your cart</h1>
+  <p class="lead">
+    Checkout only takes an escrow deposit plus the flat service charge — not the full car price.
+    Paying the deposit takes the car off sale; if you don’t complete it, the listing stays (or
+    returns) for sale.
+  </p>
+
+  @if (cart.loading()) {
+    <app-loading-spinner />
+  } @else if (!cart.cart().items.length) {
+    <app-empty-state
+      title="Cart is empty"
+      message="Browse cars and add a vehicle to continue."
+      actionLabel="Search cars"
+      actionLink="/search"
+    />
+  } @else {
+    <div class="notice">
+      <mat-icon>info</mat-icon>
+      <div>
+        <strong>Deposit reserves the car</strong>
+        <p>
+          Amount due at checkout =
+          <strong>{{ cart.totals().amountDueNow | currencyGbp:2 }}</strong>
+          (deposit {{ cart.totals().deposit | currencyGbp:2 }} + service charge
+          {{ cart.totals().serviceCharge | currencyGbp:2 }}). You’ll pay the remaining
+          {{ cart.totals().remainder | currencyGbp:2 }} when you meet the seller.
+        </p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="items">
+        @for (item of cart.cart().items; track item.id; let i = $index) {
+          <article class="item">
+            <img
+              [src]="imageFor(item, i)"
+              [alt]="item.title"
+              (error)="$any($event.target).src = imageFor(item, i + 1)"
+            />
+            <div>
+              <h2>{{ item.title }}</h2>
+              <p class="price">{{ item.unitPrice | currencyGbp:2 }} × {{ item.quantity }}</p>
+              @if (feesFor(item).amountDueNow > 0) {
+                <p class="item-fees">
+                  Deposit + service at checkout:
+                  <strong>{{ feesFor(item).amountDueNow | currencyGbp:2 }}</strong>
+                  ({{ feesFor(item).deposit | currencyGbp:2 }} deposit,
+                  {{ feesFor(item).serviceCharge | currencyGbp:2 }} service)
+                </p>
+              } @else if (item.unitPrice > 0) {
+                <p class="item-fees free">No deposit or service fee (under £5,000)</p>
+              }
+              <a [routerLink]="['/vehicles', item.listingId]">View listing</a>
+              <button mat-button color="warn" type="button" (click)="remove(item.listingId)">
+                <mat-icon>delete</mat-icon>
+                Remove
+              </button>
+            </div>
+            <strong>{{ item.lineTotal | currencyGbp:2 }}</strong>
+          </article>
+        }
+      </div>
+
+      <aside class="summary">
+        <h2>Escrow summary</h2>
+        <dl>
+          <div>
+            <dt>Vehicle price</dt>
+            <dd>{{ cart.totals().subtotal | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Escrow deposit</dt>
+            <dd>{{ cart.totals().deposit | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Service charge</dt>
+            <dd>{{ cart.totals().serviceCharge | currencyGbp:2 }}</dd>
+          </div>
+          <div class="total">
+            <dt>Due at checkout</dt>
+            <dd>{{ cart.totals().amountDueNow | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Remainder later</dt>
+            <dd>{{ cart.totals().remainder | currencyGbp:2 }}</dd>
+          </div>
+        </dl>
+        <div class="callout">
+          <p>
+            Paying the deposit takes this car off sale. If the deposit isn’t completed, it can go
+            back on the marketplace.
+          </p>
+        </div>
+        <p class="note">
+          {{ feeCopy }}
+          <a routerLink="/terms">Full terms</a>
+        </p>
+        <a mat-flat-button color="accent" routerLink="/checkout">Pay deposit &amp; reserve</a>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,66 @@
+<div class="portal">
+
+  <aside class="rail">
+
+    <app-brand-logo link="/" size="sm" tone="light" subtitle="Portal" />
+
+    <nav>
+
+      @for (link of links(); track link.path) {
+
+        <a
+
+          [routerLink]="link.path"
+
+          routerLinkActive="active"
+
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+
+        >
+
+          <mat-icon>{{ link.icon }}</mat-icon>
+
+          {{ link.label }}
+
+        </a>
+
+      }
+
+    </nav>
+
+    <div class="foot">
+
+      <p>{{ auth.displayName() }}</p>
+
+      <div class="market-links">
+
+        <a mat-button routerLink="/">Home</a>
+
+        <a mat-button routerLink="/search">Search</a>
+
+        <a mat-button routerLink="/cart">Cart</a>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <section class="main">
+
+    <app-breadcrumbs />
+
+    <header>
+
+      <h1>{{ heading().title }}</h1>
+
+      <p>{{ heading().subtitle }}</p>
+
+    </header>
+
+    <router-outlet />
+
+  </section>
+
+</div>
+

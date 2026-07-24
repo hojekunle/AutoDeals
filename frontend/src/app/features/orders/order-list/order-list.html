@@ -1,0 +1,25 @@
+<div class="page">
+  <h1>Your orders</h1>
+  @if (!orders.orders().length) {
+    <app-empty-state
+      title="No orders yet"
+      message="Completed purchases will appear here."
+      actionLabel="Browse cars"
+      actionLink="/search"
+    />
+  } @else {
+    <div class="list">
+      @for (o of orders.orders(); track o.id) {
+        <article>
+          <div>
+            <mat-chip>{{ o.status | titlecase }}</mat-chip>
+            <h2>{{ o.receiptNumber || o.id }}</h2>
+            <p>{{ o.createdAt | date: 'mediumDate' }} · {{ o.items.length }} item(s)</p>
+          </div>
+          <strong>{{ o.totalAmount | currencyGbp:2 }}</strong>
+          <a mat-stroked-button [routerLink]="['/orders', o.id]">View receipt</a>
+        </article>
+      }
+    </div>
+  }
+</div>

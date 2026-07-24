@@ -1,0 +1,48 @@
+.page {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  padding: 1.25rem;
+  max-width: 640px;
+}
+
+h2,
+h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+h3 {
+  margin-top: 1.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--ad-muted);
+}
+
+a {
+  color: var(--ad-accent);
+}
+
+.tiers {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.tiers th,
+.tiers td {
+  text-align: left;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.note {
+  font-size: 0.9rem;
+}
+
+form {
+  display: grid;
+  gap: 0.25rem;
+}

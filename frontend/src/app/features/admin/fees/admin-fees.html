@@ -1,0 +1,58 @@
+<div class="page">
+  <h2>Flat fee schedule</h2>
+  <p>
+    Checkout uses a flat service charge and matching escrow deposit by vehicle value (not a
+    percentage). See also the public
+    <a routerLink="/terms">Terms &amp; Conditions</a>.
+  </p>
+
+  <table class="tiers">
+    <thead>
+      <tr>
+        <th>Vehicle value</th>
+        <th>Service charge</th>
+        <th>Escrow deposit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Under £5,000</td>
+        <td>£0</td>
+        <td>£0</td>
+      </tr>
+      <tr>
+        <td>£5,000 – £10,000</td>
+        <td>£300</td>
+        <td>£300</td>
+      </tr>
+      <tr>
+        <td>Over £10,000</td>
+        <td>£400</td>
+        <td>£400</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    Amount due at checkout = deposit + service charge. Remainder of the vehicle price is paid at
+    meetup; both parties are then notified for handover.
+  </p>
+
+  <h3>Legacy percent config (inactive for escrow)</h3>
+  <p>Stored for older reporting only — escrow checkout ignores these values.</p>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <mat-form-field appearance="outline">
+      <mat-label>Fee percent</mat-label>
+      <input matInput type="number" step="0.1" formControlName="feePercent" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Minimum fee (GBP)</mat-label>
+      <input matInput type="number" formControlName="minFee" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Maximum fee (GBP)</mat-label>
+      <input matInput type="number" formControlName="maxFee" />
+    </mat-form-field>
+    <button mat-flat-button color="primary" type="submit">Save legacy fees</button>
+  </form>
+</div>

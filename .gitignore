@@ -1,0 +1,9 @@
+.run-logs/
+*.log
+.idea/
+.vscode/
+*.iml
+target/
+node_modules/
+dist/
+.DS_Store

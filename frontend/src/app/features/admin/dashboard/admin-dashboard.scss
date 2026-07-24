@@ -1,0 +1,39 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+section {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  padding: 1rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+  font-size: 1.05rem;
+}
+
+.chart {
+  height: 240px;
+}
+
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}

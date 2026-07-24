@@ -1,0 +1,25 @@
+<div class="page">
+  <h2>Disputes</h2>
+  <div class="list">
+    @for (d of admin.disputes(); track d.id) {
+      <article>
+        <div>
+          <mat-chip>{{ d.status }}</mat-chip>
+          <h3>Order {{ d.orderId }} · {{ d.amount | currencyGbp }}</h3>
+          <p>{{ d.reason }}</p>
+          <small>{{ d.buyerEmail }} vs {{ d.sellerEmail }} · {{ d.createdAt | date: 'short' }}</small>
+        </div>
+        @if (d.status === 'OPEN') {
+          <div class="actions">
+            <button mat-stroked-button type="button" (click)="resolve(d.id, 'RESOLVED_BUYER')">
+              Favour buyer
+            </button>
+            <button mat-flat-button color="primary" type="button" (click)="resolve(d.id, 'RESOLVED_SELLER')">
+              Favour seller
+            </button>
+          </div>
+        }
+      </article>
+    }
+  </div>
+</div>

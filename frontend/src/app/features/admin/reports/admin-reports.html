@@ -1,0 +1,76 @@
+<div class="page">
+  <header>
+    <div>
+      <h2>Sales &amp; inventory report</h2>
+      <p>Inventory, auction conversions, escrow deposits, and fully converted sales.</p>
+    </div>
+    <mat-button-toggle-group
+      [value]="category()"
+      (change)="setCategory($event.value ?? '')"
+      aria-label="Vehicle category filter"
+    >
+      <mat-button-toggle value="">All</mat-button-toggle>
+      <mat-button-toggle value="CAR">Car</mat-button-toggle>
+      <mat-button-toggle value="TRUCK">Truck</mat-button-toggle>
+      <mat-button-toggle value="MOTORCYCLE">Motorcycle</mat-button-toggle>
+    </mat-button-toggle-group>
+  </header>
+
+  @if (admin.salesLoading() && !report()) {
+    <app-loading-spinner label="Loading report…" />
+  } @else if (report(); as r) {
+    <div class="metrics">
+      <app-metric-card
+        label="Total inventory"
+        [value]="'' + r.totalInventory"
+        icon="inventory_2"
+        hint="Active, reserved, and draft listings"
+      />
+      <app-metric-card
+        label="Auctions converted"
+        [value]="'' + r.auctionsConverted"
+        icon="gavel"
+        hint="Ended/settled auctions with a winning bidder"
+      />
+      <app-metric-card
+        label="Deposit revenue"
+        [value]="(r.depositRevenue | currencyGbp:2)"
+        icon="account_balance_wallet"
+        hint="Deposit + service charge collected"
+      />
+      <app-metric-card
+        label="Converted sales"
+        [value]="(r.convertedSalesRevenue | currencyGbp:2)"
+        icon="payments"
+        hint="Full payment including deposit"
+      />
+    </div>
+
+    <div class="charts">
+      <article>
+        <h3>Inventory by type</h3>
+        <div class="chart">
+          <canvas baseChart [data]="inventoryChart()" [options]="doughnutOptions" type="doughnut"></canvas>
+        </div>
+      </article>
+      <article>
+        <h3>Converted revenue by type</h3>
+        <div class="chart">
+          <canvas baseChart [data]="categoryRevenueChart()" [options]="barOptions" type="bar"></canvas>
+        </div>
+      </article>
+      <article>
+        <h3>Deposit revenue over time</h3>
+        <div class="chart">
+          <canvas baseChart [data]="depositChart()" [options]="barOptions" type="bar"></canvas>
+        </div>
+      </article>
+      <article>
+        <h3>Converted sales over time</h3>
+        <div class="chart">
+          <canvas baseChart [data]="convertedChart()" [options]="lineOptions" type="line"></canvas>
+        </div>
+      </article>
+    </div>
+  }
+</div>

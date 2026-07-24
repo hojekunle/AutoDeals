@@ -1,0 +1,94 @@
+<div class="page">
+  <header>
+    <div>
+      <h2>All listings</h2>
+      <p>Paginated inventory across the platform — separate from sales analytics.</p>
+    </div>
+    <mat-button-toggle-group
+      [value]="category()"
+      (change)="setCategory($event.value ?? '')"
+      aria-label="Vehicle category filter"
+    >
+      <mat-button-toggle value="">All</mat-button-toggle>
+      <mat-button-toggle value="CAR">Car</mat-button-toggle>
+      <mat-button-toggle value="TRUCK">Truck</mat-button-toggle>
+      <mat-button-toggle value="MOTORCYCLE">Motorcycle</mat-button-toggle>
+    </mat-button-toggle-group>
+  </header>
+
+  @if (admin.salesLoading() && !report()) {
+    <app-loading-spinner label="Loading listings…" />
+  } @else if (report(); as r) {
+    <section class="table-wrap">
+      <div class="table-head">
+        <h3>{{ r.totalElements }} listing(s)</h3>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Rows</mat-label>
+          <mat-select [value]="pageSize()" (selectionChange)="setPageSize(+$event.value)">
+            <mat-option [value]="5">5</mat-option>
+            <mat-option [value]="10">10</mat-option>
+            <mat-option [value]="25">25</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Sale</th>
+            <th>List price</th>
+            <th>Deposit rev.</th>
+            <th>Converted</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of r.rows; track row.listingId) {
+            <tr>
+              <td>
+                <strong>{{ row.title }}</strong>
+                <small>{{ row.bodyType | titlecase }}</small>
+              </td>
+              <td>{{ row.category | titlecase }}</td>
+              <td>{{ row.listingStatus }}</td>
+              <td>{{ row.saleType }}</td>
+              <td>{{ row.listPrice | currencyGbp:2 }}</td>
+              <td>{{ row.depositRevenue != null ? (row.depositRevenue | currencyGbp:2) : '—' }}</td>
+              <td>{{ row.convertedRevenue != null ? (row.convertedRevenue | currencyGbp:2) : '—' }}</td>
+              <td>{{ row.updatedAt ? (row.updatedAt | date: 'short') : '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty">No listings for this filter.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="pager">
+        <button mat-stroked-button type="button" (click)="prevPage()" [disabled]="r.page <= 0">
+          Previous
+        </button>
+        <span>Page {{ r.page + 1 }} of {{ r.totalPages }} · {{ r.totalElements }} items</span>
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="nextPage()"
+          [disabled]="r.page >= r.totalPages - 1"
+        >
+          Next
+        </button>
+        <form class="jump" (ngSubmit)="jumpToPage()">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Go to page</mat-label>
+            <input matInput type="number" min="1" [formControl]="jumpPage" />
+          </mat-form-field>
+          <button mat-flat-button color="primary" type="submit">Go</button>
+        </form>
+      </div>
+    </section>
+  }
+</div>

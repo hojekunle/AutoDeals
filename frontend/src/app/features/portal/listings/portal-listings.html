@@ -1,0 +1,180 @@
+<div class="page">
+
+  <div class="head">
+
+    <div>
+
+      <h2>My listings</h2>
+
+      <p>Click a row to view vehicle details or edit photos and pricing.</p>
+
+    </div>
+
+    <a mat-flat-button color="primary" routerLink="/portal/listings/new">Add listing</a>
+
+  </div>
+
+
+
+  @if (loading() && !listings().length) {
+
+    <app-loading-spinner label="Loading listings…" />
+
+  } @else if (!listings().length) {
+
+    <app-empty-state
+
+      title="No listings yet"
+
+      message="Create your first vehicle listing to start selling on AutoDeals."
+
+      actionLabel="Add listing"
+
+      actionLink="/portal/listings/new"
+
+    />
+
+  } @else {
+
+    <section class="table-wrap">
+
+      <div class="table-head">
+
+        <span>{{ totalElements() }} listing(s)</span>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+
+          <mat-label>Rows</mat-label>
+
+          <mat-select [value]="pageSize()" (selectionChange)="setPageSize(+$event.value)">
+
+            <mat-option [value]="5">5</mat-option>
+
+            <mat-option [value]="10">10</mat-option>
+
+            <mat-option [value]="25">25</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Vehicle</th>
+
+            <th>Price</th>
+
+            <th>Status</th>
+
+            <th>Views</th>
+
+            <th>Updated</th>
+
+            <th></th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (v of listings(); track v.id) {
+
+            <tr>
+
+              <td class="vehicle">
+
+                <img [src]="v.imageUrls[0]" [alt]="v.title" />
+
+                <div>
+
+                  <strong>{{ v.title }}</strong>
+
+                  <small>{{ v.year }} · {{ v.makeName }} {{ v.modelName }}</small>
+
+                </div>
+
+              </td>
+
+              <td>{{ v.price | currencyGbp }}</td>
+
+              <td><mat-chip>{{ v.status | titlecase }}</mat-chip></td>
+
+              <td>{{ v.viewCount }}</td>
+
+              <td>{{ v.updatedAt | date: 'short' }}</td>
+
+              <td class="actions">
+
+                <a mat-stroked-button [routerLink]="['/vehicles', v.id]">View</a>
+
+                <a mat-button [routerLink]="['/portal/listings', v.id, 'edit']">Edit</a>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+
+
+      <div class="pager">
+
+        <button mat-stroked-button type="button" (click)="prevPage()" [disabled]="page() <= 0">
+
+          Previous
+
+        </button>
+
+        <span>Page {{ page() + 1 }} of {{ totalPages() }} · {{ totalElements() }} items</span>
+
+        <button
+
+          mat-stroked-button
+
+          type="button"
+
+          (click)="nextPage()"
+
+          [disabled]="page() >= totalPages() - 1"
+
+        >
+
+          Next
+
+        </button>
+
+        <form class="jump" (ngSubmit)="jumpToPage()">
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+
+            <mat-label>Go to page</mat-label>
+
+            <input matInput type="number" min="1" [formControl]="jumpPage" />
+
+          </mat-form-field>
+
+          <button mat-flat-button color="primary" type="submit">Go</button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>
+

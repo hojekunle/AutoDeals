@@ -1,0 +1,43 @@
+.page {
+  width: min(900px, calc(100% - 2rem));
+  margin: 1.5rem auto 2.5rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  padding: 1rem;
+}
+
+h2 {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 1.05rem;
+  font-family: var(--ad-font-display);
+}
+
+p {
+  margin: 0;
+  color: var(--ad-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  article {
+    grid-template-columns: 1fr;
+  }
+}

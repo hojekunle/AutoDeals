@@ -1,0 +1,72 @@
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <app-brand-logo [link]="null" size="lg" tone="light" />
+    <h1>Find your next car with confidence</h1>
+    <p class="support">Search thousands of quality used cars and join live auctions across the UK.</p>
+    <div class="cta">
+      <a mat-flat-button color="accent" routerLink="/search">Search cars</a>
+      <a mat-stroked-button routerLink="/auctions">Browse auctions</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Featured cars</h2>
+    <a routerLink="/search">View all</a>
+  </div>
+  <div class="grid">
+    @for (v of vehicles.featured(); track v.id) {
+      <app-vehicle-card [vehicle]="v" />
+    }
+  </div>
+</section>
+
+<section class="section auctions">
+  <div class="section-head">
+    <h2>Live auctions</h2>
+    <a routerLink="/auctions">Enter auction room</a>
+  </div>
+  <div class="auction-row">
+    @for (a of auctions.auctions().slice(0, 3); track a.id) {
+      <a class="auction-teaser" [routerLink]="['/auctions', a.id]">
+        <img
+          [src]="a.imageUrl || fallbackImage"
+          [alt]="a.listingTitle"
+          (error)="$any($event.target).src = fallbackImage"
+        />
+        <div>
+          <span class="status">{{ a.status }}</span>
+          <h3>{{ a.listingTitle }}</h3>
+          <p>Current bid {{ (a.currentHighestBid || a.startingBid) | currencyGbp }} · {{ a.bidCount }} bids</p>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="section auctions">
+  <div class="section-head">
+    <h2>Upcoming auctions</h2>
+    <a routerLink="/auctions">See all upcoming</a>
+  </div>
+  <div class="auction-row">
+    @for (a of auctions.upcoming().slice(0, 3); track a.id) {
+      <a class="auction-teaser" [routerLink]="['/auctions', a.id]">
+        <img
+          [src]="a.imageUrl || fallbackImage"
+          [alt]="a.listingTitle"
+          (error)="$any($event.target).src = fallbackImage"
+        />
+        <div>
+          <span class="status">SCHEDULED</span>
+          <h3>{{ a.listingTitle }}</h3>
+          <p>Starts {{ a.startTime | date: 'medium' }} · from {{ a.startingBid | currencyGbp }}</p>
+        </div>
+      </a>
+    } @empty {
+      <p class="empty-upcoming">No upcoming lots yet — approved auctions will appear here.</p>
+    }
+  </div>
+</section>

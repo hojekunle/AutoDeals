@@ -1,0 +1,157 @@
+<div class="search-page">
+  <aside class="filters">
+    <div class="filters-head">
+      <h2>Filters</h2>
+      <button mat-button type="button" (click)="reset()">Clear</button>
+    </div>
+    <form [formGroup]="form" class="filter-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Keywords</mat-label>
+        <input matInput formControlName="keywords" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Make</mat-label>
+        <mat-select formControlName="make">
+          <mat-option value="">Any</mat-option>
+          @for (m of catalog.makes(); track m.id) {
+            <mat-option [value]="m.name">{{ m.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Model</mat-label>
+        <input matInput formControlName="model" />
+      </mat-form-field>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Min price</mat-label>
+          <input matInput type="number" formControlName="minPrice" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Max price</mat-label>
+          <input matInput type="number" formControlName="maxPrice" />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Min year</mat-label>
+          <input matInput type="number" formControlName="minYear" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Max year</mat-label>
+          <input matInput type="number" formControlName="maxYear" />
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Fuel</mat-label>
+        <mat-select formControlName="fuelType">
+          <mat-option value="">Any</mat-option>
+          @for (f of fuels; track f) {
+            <mat-option [value]="f">{{ f | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Transmission</mat-label>
+        <mat-select formControlName="transmission">
+          <mat-option value="">Any</mat-option>
+          @for (t of transmissions; track t) {
+            <mat-option [value]="t">{{ t | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Body</mat-label>
+        <mat-select formControlName="bodyType">
+          <mat-option value="">Any</mat-option>
+          @for (b of bodies; track b) {
+            <mat-option [value]="b">{{ b | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Colour</mat-label>
+        <mat-select formControlName="colour">
+          <mat-option value="">Any</mat-option>
+          @for (c of colours; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Min mileage</mat-label>
+          <input matInput type="number" formControlName="minMileage" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Max mileage</mat-label>
+          <input matInput type="number" formControlName="maxMileage" />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Doors</mat-label>
+          <input matInput type="number" formControlName="doors" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Seats</mat-label>
+          <input matInput type="number" formControlName="seats" />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Postcode</mat-label>
+          <input matInput formControlName="postcode" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Radius (miles)</mat-label>
+          <input matInput type="number" formControlName="radiusMiles" placeholder="Any" />
+        </mat-form-field>
+      </div>
+    </form>
+  </aside>
+
+  <section class="results">
+    <div class="results-head">
+      <div>
+        <h1>Used cars for sale</h1>
+        @if (search.filters().keywords) {
+          <p class="query">Showing results for “{{ search.filters().keywords }}”</p>
+        }
+        <p>{{ search.totalElements() }} results</p>
+      </div>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Sort</mat-label>
+        <mat-select [value]="search.filters().sortBy" (selectionChange)="search.setSort($event.value)">
+          @for (opt of sortOptions; track opt.value) {
+            <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (search.loading()) {
+      <app-loading-spinner label="Searching vehicles…" />
+    } @else if (search.hasSearched() && !search.results().length) {
+      <app-empty-state
+        title="Results not found"
+        message="No cars matched your search. Try a different keyword or clear your filters."
+        actionLabel="Clear filters"
+        actionLink="/search"
+      />
+    } @else if (search.results().length) {
+      <div class="grid">
+        @for (v of search.results(); track v.id) {
+          <app-vehicle-card [vehicle]="v" />
+        }
+      </div>
+      <mat-paginator
+        [length]="search.totalElements()"
+        [pageIndex]="search.filters().page || 0"
+        [pageSize]="search.filters().size || 12"
+        [pageSizeOptions]="[12, 24, 48]"
+        (page)="onPage($event)"
+      />
+    }
+  </section>
+</div>

@@ -1,0 +1,6 @@
+<div class="price" [class]="size()">
+  <span class="amount">{{ price() | currencyGbp }}</span>
+  @if (showFees() && feeNote(); as note) {
+    <span class="note">{{ note }}</span>
+  }
+</div>

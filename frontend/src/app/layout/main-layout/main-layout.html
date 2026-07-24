@@ -1,0 +1,119 @@
+<div class="shell">
+  <header class="top">
+    <div class="inner top-row">
+      <app-brand-logo link="/" size="md" tone="light" class="logo" />
+
+      <form class="search" action="/search" method="get" (submit)="submitSearch($event)">
+        <div class="search-bar">
+          <input
+            class="search-input"
+            type="text"
+            name="q"
+            autocomplete="off"
+            placeholder="Search cars…"
+            [formControl]="keyword"
+            aria-label="Search cars"
+          />
+          <button type="submit" class="search-btn" aria-label="Search">
+            <mat-icon>search</mat-icon>
+            <span>Search</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="header-actions">
+        <a
+          mat-icon-button
+          routerLink="/cart"
+          routerLinkActive="active"
+          class="cart"
+          aria-label="Open cart"
+          title="Cart"
+          (click)="closeMenu()"
+        >
+          <mat-icon
+            [matBadge]="cart.itemCount()"
+            matBadgeColor="accent"
+            [matBadgeHidden]="!cart.itemCount()"
+          >
+            shopping_cart
+          </mat-icon>
+        </a>
+
+        <div class="menu-wrap">
+          <button
+            mat-icon-button
+            type="button"
+            class="menu-toggle"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="main-nav"
+            [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+            (click)="toggleMenu()"
+          >
+            <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+          </button>
+
+          <nav id="main-nav" class="nav" [class.open]="menuOpen()" aria-label="Main">
+            @if (auth.isAuthenticated()) {
+              <div class="nav-group nav-primary">
+                <a routerLink="/search" routerLinkActive="active" (click)="closeMenu()">Buy</a>
+                <a routerLink="/auctions" routerLinkActive="active" (click)="closeMenu()">Auctions</a>
+                <a [routerLink]="auth.portalHomeUrl()" routerLinkActive="active" (click)="closeMenu()">Portal</a>
+                @if (auth.isReviewer()) {
+                  <a routerLink="/review" routerLinkActive="active" (click)="closeMenu()">Review</a>
+                }
+              </div>
+
+              <span class="nav-divider" aria-hidden="true"></span>
+
+              <div class="nav-group nav-actions">
+                <a routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">Orders</a>
+                @if (auth.isAdmin()) {
+                  <a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
+                }
+                <button mat-stroked-button class="sign-out" type="button" (click)="logout()">Sign out</button>
+              </div>
+            } @else {
+              <div class="nav-group nav-auth">
+                <a mat-flat-button class="auth-btn sign-in" routerLink="/auth/login" (click)="closeMenu()">Sign in</a>
+                <a mat-stroked-button class="auth-btn register" routerLink="/auth/register" (click)="closeMenu()">
+                  Register
+                </a>
+              </div>
+            }
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <button type="button" class="nav-backdrop" aria-label="Close menu" (click)="closeMenu()"></button>
+    }
+  </header>
+
+  <div class="crumb-bar">
+    <div class="inner">
+      <app-breadcrumbs tone="dark" />
+    </div>
+  </div>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <div class="inner">
+      <div>
+        <app-brand-logo [link]="null" size="sm" tone="light" />
+        <p>Buy, sell, and bid on quality used cars across the UK.</p>
+      </div>
+      <div class="links">
+        <a routerLink="/search">Find cars</a>
+        <a routerLink="/auctions">Live auctions</a>
+        <a routerLink="/auth/login" [queryParams]="{ returnUrl: '/portal' }">Seller portal</a>
+        <a routerLink="/terms">Terms &amp; fees</a>
+      </div>
+      <p class="copy">© {{ 2026 }} AutoDeals. Flat service charge &amp; escrow deposit — see Terms.</p>
+    </div>
+  </footer>
+</div>

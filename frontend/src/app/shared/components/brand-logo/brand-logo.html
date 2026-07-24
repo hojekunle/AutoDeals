@@ -1,0 +1,72 @@
+@if (link(); as href) {
+  <a
+    class="logo"
+    [class.sm]="size() === 'sm'"
+    [class.md]="size() === 'md'"
+    [class.lg]="size() === 'lg'"
+    [class.dark]="tone() === 'dark'"
+    [class.light]="tone() === 'light'"
+    [routerLink]="href"
+    aria-label="AutoDeals home"
+  >
+    <ng-container *ngTemplateOutlet="mark" />
+    <ng-container *ngTemplateOutlet="word" />
+  </a>
+} @else {
+  <div
+    class="logo"
+    [class.sm]="size() === 'sm'"
+    [class.md]="size() === 'md'"
+    [class.lg]="size() === 'lg'"
+    [class.dark]="tone() === 'dark'"
+    [class.light]="tone() === 'light'"
+    role="img"
+    aria-label="AutoDeals"
+  >
+    <ng-container *ngTemplateOutlet="mark" />
+    <ng-container *ngTemplateOutlet="word" />
+  </div>
+}
+
+<ng-template #mark>
+  <span class="badge" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient [attr.id]="gradId" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#1ad4c5" />
+          <stop offset="1" stop-color="#008f8d" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="11" class="badge-bg" [attr.fill]="'url(#' + gradId + ')'" />
+      <path
+        class="badge-road"
+        d="M7.5 29h25"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-dasharray="2.5 3.5"
+      />
+      <path
+        class="badge-a"
+        d="M12.2 27.2 L20 9.8 L27.8 27.2"
+        stroke-width="2.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path class="badge-bar" d="M15 20.8h10" stroke-width="2.4" stroke-linecap="round" />
+      <circle class="badge-dot" cx="30" cy="12.5" r="2.35" />
+    </svg>
+  </span>
+</ng-template>
+
+<ng-template #word>
+  @if (showWordmark()) {
+    <span class="text">
+      <span class="word">
+        <span class="auto">Auto</span><span class="deals">Deals</span>
+      </span>
+      @if (subtitle()) {
+        <span class="sub">{{ subtitle() }}</span>
+      }
+    </span>
+  }
+</ng-template>

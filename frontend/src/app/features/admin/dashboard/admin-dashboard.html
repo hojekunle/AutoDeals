@@ -1,0 +1,44 @@
+@if (analytics.loading() && !analytics.adminMetrics()) {
+  <app-loading-spinner label="Loading admin metrics…" />
+} @else if (analytics.adminMetrics(); as m) {
+  <div class="admin-dash">
+    <div class="metrics">
+      <app-metric-card label="MRR" [value]="m.mrr | currencyGbp" icon="payments" />
+      <app-metric-card
+        label="Users"
+        [value]="'' + m.totalUsers"
+        [hint]="'+' + m.newUsersThisMonth + ' this month (' + m.userGrowthPercent + '%)'"
+        icon="group"
+      />
+      <app-metric-card
+        label="Listing velocity"
+        [value]="m.listingVelocity.toFixed(1) + '/day'"
+        [hint]="m.newListingsThisWeek + ' new this week'"
+        icon="speed"
+      />
+      <app-metric-card
+        label="Bid conversion"
+        [value]="m.bidConversionRate.toFixed(1) + '%'"
+        [hint]="m.convertedBids + ' of ' + m.totalBids"
+        icon="gavel"
+      />
+      <app-metric-card label="Open reports" [value]="'' + m.openReports" icon="flag" />
+      <app-metric-card label="Open disputes" [value]="'' + m.openDisputes" icon="balance" />
+    </div>
+
+    <div class="charts">
+      <section>
+        <h2>Revenue (MRR trend)</h2>
+        <div class="chart"><canvas baseChart type="line" [data]="mrrChart()" [options]="lineOptions"></canvas></div>
+      </section>
+      <section>
+        <h2>User growth</h2>
+        <div class="chart"><canvas baseChart type="bar" [data]="growthChart()" [options]="barOptions"></canvas></div>
+      </section>
+      <section class="wide">
+        <h2>Listing velocity</h2>
+        <div class="chart"><canvas baseChart type="line" [data]="velocityChart()" [options]="lineOptions"></canvas></div>
+      </section>
+    </div>
+  </div>
+}

@@ -1,0 +1,35 @@
+<div class="gallery" [class.compact]="compact()">
+  <div class="stage">
+    <img
+      class="main"
+      [src]="current()"
+      [alt]="alt()"
+      (error)="onImgError($event)"
+    />
+    @if (images().length > 1) {
+      <button class="nav prev" type="button" aria-label="Previous photo" (click)="prev($event)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button class="nav next" type="button" aria-label="Next photo" (click)="next($event)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+      <span class="counter">{{ activeIndex() + 1 }} / {{ images().length }}</span>
+    }
+  </div>
+
+  @if (images().length > 1) {
+    <div class="thumbs" #thumbs>
+      @for (img of images(); track img; let i = $index) {
+        <button
+          type="button"
+          data-thumb
+          [class.active]="activeIndex() === i"
+          [attr.aria-label]="'Photo ' + (i + 1)"
+          (click)="select(i, $event)"
+        >
+          <img [src]="img" [alt]="'Thumbnail ' + (i + 1)" (error)="onImgError($event)" />
+        </button>
+      }
+    </div>
+  }
+</div>

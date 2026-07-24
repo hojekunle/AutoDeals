@@ -1,0 +1,131 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$cyan-palette,
+      ),
+      typography: (
+        plain-family: 'DM Sans, sans-serif',
+        brand-family: 'Outfit, sans-serif',
+      ),
+      density: 0,
+    )
+  );
+}
+
+:root {
+  --ad-primary: #0b3d5c;
+  --ad-accent: #00a3a1;
+  --ad-surface: #ffffff;
+  --ad-bg: #f3f7f9;
+  --ad-border: #d5e2e8;
+  --ad-muted: #5b7380;
+  --ad-font-body: 'DM Sans', system-ui, sans-serif;
+  --ad-font-display: 'Outfit', 'DM Sans', sans-serif;
+  --mat-sys-primary: #0b3d5c;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-secondary: #00a3a1;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-background: #f3f7f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ad-font-body);
+  color: #14232c;
+  background:
+    radial-gradient(circle at top left, rgba(0, 163, 161, 0.08), transparent 28%),
+    linear-gradient(180deg, #eef5f7 0%, var(--ad-bg) 40%, #e8f1f4 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ad-accent);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Top-right toast notifications */
+.cdk-global-overlay-wrapper:has(.mat-mdc-snack-bar-container.ad-toast) {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast {
+  margin: 1rem 1rem 0 0;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast .mdc-snackbar__surface {
+  min-width: min(360px, calc(100vw - 2rem));
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(11, 61, 92, 0.12);
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast .mdc-snackbar__label {
+  color: inherit !important;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-success .mdc-snackbar__surface {
+  background: #dff7e8 !important;
+  color: #14532d !important;
+  border: 1px solid #86efac;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-success .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #15803d !important;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-warning .mdc-snackbar__surface {
+  background: #fff4d6 !important;
+  color: #92400e !important;
+  border: 1px solid #fcd34d;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-warning .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #b45309 !important;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-error .mdc-snackbar__surface {
+  background: #fee8e8 !important;
+  color: #991b1b !important;
+  border: 1px solid #fca5a5;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-error .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #b91c1c !important;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-info .mdc-snackbar__surface {
+  background: #e8f6f5 !important;
+  color: #0b3d5c !important;
+  border: 1px solid #9fe3e1;
+}
+
+.cdk-overlay-container .mat-mdc-snack-bar-container.ad-toast-info .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #008f8d !important;
+}

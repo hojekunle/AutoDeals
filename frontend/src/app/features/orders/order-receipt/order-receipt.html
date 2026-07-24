@@ -1,0 +1,97 @@
+@if (!order()) {
+  <app-loading-spinner label="Loading order…" />
+} @else {
+  <div class="receipt">
+    <div class="actions no-print">
+      <a routerLink="/orders">← Orders</a>
+      <button mat-flat-button color="primary" type="button" (click)="print()">Print</button>
+    </div>
+
+    <header>
+      <div>
+        <app-brand-logo [link]="null" size="sm" tone="dark" />
+        <h1>{{ order()!.receiptNumber || order()!.id }}</h1>
+      </div>
+      <div class="meta">
+        <p>Status: {{ order()!.status | titlecase }}</p>
+        <p>Date: {{ order()!.createdAt | date: 'medium' }}</p>
+        <p>Buyer: {{ order()!.buyerEmail }}</p>
+      </div>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Unit</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of order()!.items; track item.id) {
+          <tr>
+            <td>{{ item.titleSnapshot }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unitPrice | currencyGbp:2 }}</td>
+            <td>{{ item.lineTotal | currencyGbp:2 }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <dl class="totals">
+      <div><dt>Vehicle price</dt><dd>{{ order()!.subtotal | currencyGbp:2 }}</dd></div>
+      <div><dt>Service charge</dt><dd>{{ (order()!.serviceCharge ?? order()!.platformFee) | currencyGbp:2 }}</dd></div>
+      <div><dt>Escrow deposit</dt><dd>{{ (order()!.depositAmount ?? 0) | currencyGbp:2 }}</dd></div>
+      <div><dt>Paid at checkout</dt><dd>{{ (order()!.amountDueNow ?? order()!.totalAmount) | currencyGbp:2 }}</dd></div>
+      <div><dt>Remainder</dt><dd>{{ (order()!.remainderAmount ?? 0) | currencyGbp:2 }}</dd></div>
+      <div class="grand"><dt>Full total (vehicle + fees)</dt><dd>{{ order()!.totalAmount | currencyGbp:2 }}</dd></div>
+    </dl>
+
+    @if (order()!.status === 'DEPOSIT_PAID' || order()!.status === 'PAID') {
+      <section class="handover no-print">
+        <h2>Meetup &amp; remainder</h2>
+        <p>
+          The vehicle is reserved. When you meet the seller, pay the remainder of
+          <strong>{{ (order()!.remainderAmount ?? 0) | currencyGbp:2 }}</strong>. Both of you will be
+          notified so the seller can hand over the car.
+        </p>
+        <button
+          mat-flat-button
+          color="accent"
+          type="button"
+          [disabled]="payingRemainder()"
+          (click)="payRemainder()"
+        >
+          Pay remainder &amp; notify parties
+        </button>
+      </section>
+    }
+
+    @if (order()!.status === 'COMPLETED') {
+      <section class="handover">
+        <h2>Handover authorised</h2>
+        <p>
+          Remainder paid
+          @if (order()!.remainderPaidAt) {
+            on {{ order()!.remainderPaidAt | date: 'medium' }}.
+          }
+          Buyer and seller have been notified.
+        </p>
+      </section>
+    }
+
+    <section>
+      <h2>Delivery / meetup</h2>
+      <p>
+        {{ order()!.shippingLine1 }}
+        @if (order()!.shippingLine2) {
+          <br />{{ order()!.shippingLine2 }}
+        }
+        <br />{{ order()!.shippingCity }} {{ order()!.shippingPostcode }}
+        <br />{{ order()!.shippingCountry }}
+      </p>
+    </section>
+  </div>
+}

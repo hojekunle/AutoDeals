@@ -1,0 +1,88 @@
+<div class="page">
+  <app-breadcrumbs />
+  <header>
+    <p class="eyebrow">Reviewer workspace</p>
+    <h1>Auction go-live approvals</h1>
+    <p>
+      Sellers propose a go-live window. Approve to publish the lot under Upcoming, or reject with a
+      reason. Only reviewers (not regular admins’ marketplace tools) own this queue.
+    </p>
+    <a routerLink="/auctions">View public auctions →</a>
+  </header>
+
+  @if (!auctions.pendingReview().length) {
+    <app-empty-state
+      title="Queue is clear"
+      message="No auctions are waiting for review right now."
+      actionLabel="Browse upcoming"
+      actionLink="/auctions"
+    />
+  } @else {
+    <div class="layout">
+      <div class="queue">
+        @for (a of auctions.pendingReview(); track a.id) {
+          <button type="button" class="card" [class.active]="selected()?.id === a.id" (click)="select(a)">
+            <img
+              [src]="a.imageUrl || fallbackImage"
+              [alt]="a.listingTitle"
+              (error)="$any($event.target).src = fallbackImage"
+            />
+            <div>
+              <h2>{{ a.listingTitle }}</h2>
+              <p>{{ a.sellerName }}</p>
+              <p>
+                Proposed go-live
+                <strong>{{ (a.requestedStartTime || a.startTime) | date: 'medium' }}</strong>
+                → {{ (a.requestedEndTime || a.endTime) | date: 'medium' }}
+              </p>
+              <p>Starting bid {{ a.startingBid | currencyGbp }}</p>
+            </div>
+          </button>
+        }
+      </div>
+
+      <aside class="panel">
+        @if (!selected()) {
+          <p>Select a submission to review.</p>
+        } @else {
+          <h2>{{ selected()!.listingTitle }}</h2>
+          <p class="meta">{{ selected()!.sellerName }}</p>
+          <dl>
+            <div>
+              <dt>Requested start</dt>
+              <dd>{{ (selected()!.requestedStartTime || selected()!.startTime) | date: 'full' }}</dd>
+            </div>
+            <div>
+              <dt>Requested end</dt>
+              <dd>{{ (selected()!.requestedEndTime || selected()!.endTime) | date: 'full' }}</dd>
+            </div>
+            <div>
+              <dt>Starting bid</dt>
+              <dd>{{ selected()!.startingBid | currencyGbp }}</dd>
+            </div>
+            <div>
+              <dt>Reserve</dt>
+              <dd>{{ (selected()!.reservePrice || 0) | currencyGbp }}</dd>
+            </div>
+          </dl>
+
+          <form [formGroup]="approveForm" (ngSubmit)="approve(selected()!)">
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Approval notes</mat-label>
+              <textarea matInput rows="3" formControlName="notes"></textarea>
+            </mat-form-field>
+            <button mat-flat-button color="accent" type="submit">Approve go-live</button>
+          </form>
+
+          <form [formGroup]="rejectForm" (ngSubmit)="reject(selected()!)">
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Rejection reason</mat-label>
+              <textarea matInput rows="3" formControlName="reason"></textarea>
+            </mat-form-field>
+            <button mat-stroked-button color="warn" type="submit">Reject</button>
+          </form>
+        }
+      </aside>
+    </div>
+  }
+</div>

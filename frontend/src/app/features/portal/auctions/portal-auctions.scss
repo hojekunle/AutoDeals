@@ -1,0 +1,42 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+.table-wrap {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem 0.4rem;
+  border-bottom: 1px solid var(--ad-border);
+  vertical-align: middle;
+}
+
+td strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}

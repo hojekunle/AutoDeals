@@ -1,0 +1,36 @@
+<article class="vehicle-card">
+  <a class="media" [routerLink]="['/vehicles', vehicle().id]">
+    <img
+      [src]="imageUrl()"
+      [alt]="vehicle().title"
+      loading="lazy"
+      (error)="onImgError($event)"
+    />
+    @if (vehicle().featured) {
+      <span class="badge">Featured</span>
+    }
+  </a>
+  <div class="body">
+    <div class="meta">
+      <span>{{ vehicle().year }}</span>
+      <span>{{ vehicle().mileage | mileage }}</span>
+      <span>{{ vehicle().fuelType | titlecase }}</span>
+    </div>
+    <h3>
+      <a [routerLink]="['/vehicles', vehicle().id]">{{ vehicle().title }}</a>
+    </h3>
+    <p class="location">
+      <mat-icon>place</mat-icon>
+      {{ vehicle().city || 'UK' }}{{ vehicle().postcode ? ', ' + vehicle().postcode : '' }}
+    </p>
+    <app-price-display [price]="vehicle().price" />
+    <div class="chips">
+      <mat-chip>{{ vehicle().transmission | titlecase }}</mat-chip>
+      <mat-chip>{{ vehicle().bodyType | titlecase }}</mat-chip>
+      @if (vehicle().colour) {
+        <mat-chip>{{ vehicle().colour }}</mat-chip>
+      }
+    </div>
+    <a mat-stroked-button color="primary" [routerLink]="['/vehicles', vehicle().id]">View details</a>
+  </div>
+</article>

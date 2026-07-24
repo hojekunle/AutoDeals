@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autodeals-postgres
+    environment:
+      POSTGRES_DB: autodeals
+      POSTGRES_USER: autodeals
+      POSTGRES_PASSWORD: autodeals
+    ports:
+      - "5432:5432"
+    volumes:
+      - autodeals_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autodeals -d autodeals"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: autodeals-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - autodeals_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  autodeals_pg_data:
+  autodeals_redis_data:

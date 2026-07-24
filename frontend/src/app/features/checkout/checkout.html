@@ -1,0 +1,179 @@
+<div class="page">
+  <h1>Escrow checkout</h1>
+  <p class="lead">
+    You’re not paying the full car price yet — only the escrow deposit and service charge. Once the
+    deposit is paid, we take the car off sale and hold it for you.
+    <a routerLink="/terms">Fee schedule &amp; terms</a>
+  </p>
+
+  @if (loading()) {
+    <app-loading-spinner label="Loading checkout…" />
+  } @else if (!hasItems()) {
+    <app-empty-state
+      title="Nothing to check out"
+      message="Add a car to your cart first, then return here to pay the deposit."
+      actionLabel="Search cars"
+      actionLink="/search"
+    />
+  } @else {
+    <div class="notice">
+      <mat-icon>info</mat-icon>
+      <div>
+        <strong>How escrow works</strong>
+        <p>
+          Paying the deposit takes this car off the marketplace so nobody else can buy it while you
+          arrange meetup and pay the remainder. If you don’t complete the deposit payment, the
+          listing stays available (or is put back) for sale.
+        </p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="main">
+        <section class="vehicles">
+          <h2>Vehicle{{ items().length > 1 ? 's' : '' }} in this order</h2>
+          @for (item of items(); track item.id; let i = $index) {
+            <article class="vehicle">
+              <img
+                [src]="imageFor(item, i)"
+                [alt]="item.title"
+                (error)="$any($event.target).src = imageFor(item, i + 1)"
+              />
+              <div class="meta">
+                <h3>{{ item.title }}</h3>
+                <p class="price">Listed at {{ item.unitPrice | currencyGbp:2 }}</p>
+                <p class="qty">Quantity: {{ item.quantity }}</p>
+                <a [routerLink]="['/vehicles', item.listingId]">View listing</a>
+              </div>
+              <strong class="line">{{ item.lineTotal | currencyGbp:2 }}</strong>
+            </article>
+          }
+        </section>
+
+        <form class="form" [formGroup]="form" (ngSubmit)="startCheckout()">
+          <h2>Meetup / delivery details</h2>
+          <mat-form-field appearance="outline">
+            <mat-label>Address line 1</mat-label>
+            <input matInput formControlName="shippingLine1" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Address line 2</mat-label>
+            <input matInput formControlName="shippingLine2" />
+          </mat-form-field>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>City</mat-label>
+              <input matInput formControlName="shippingCity" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Region</mat-label>
+              <input matInput formControlName="shippingRegion" />
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Postcode</mat-label>
+              <input matInput formControlName="shippingPostcode" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Country</mat-label>
+              <input matInput formControlName="shippingCountry" />
+            </mat-form-field>
+          </div>
+
+          <h2>Card payment (deposit only)</h2>
+          <p class="hint">
+            Charged now: deposit + service charge
+            <strong>({{ totals().amountDueNow | currencyGbp:2 }})</strong>. Remainder of
+            {{ totals().remainder | currencyGbp:2 }} is paid when you meet the seller.
+          </p>
+          <mat-form-field appearance="outline">
+            <mat-label>Name on card</mat-label>
+            <input matInput formControlName="cardName" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Card number</mat-label>
+            <input matInput formControlName="cardNumber" />
+          </mat-form-field>
+          <div class="row">
+            <mat-form-field appearance="outline">
+              <mat-label>Expiry</mat-label>
+              <input matInput formControlName="cardExpiry" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>CVC</mat-label>
+              <input matInput formControlName="cardCvc" />
+            </mat-form-field>
+          </div>
+
+          @if (!clientSecret()) {
+            <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+              Continue to deposit payment
+            </button>
+          } @else {
+            <div class="ready">
+              <mat-icon>lock</mat-icon>
+              <div>
+                <p>Deposit payment ready</p>
+                <span>Confirm below to pay and take the car off sale.</span>
+              </div>
+            </div>
+            <button
+              mat-flat-button
+              color="accent"
+              type="button"
+              (click)="confirmPayment()"
+              [disabled]="submitting()"
+            >
+              Pay {{ totals().amountDueNow | currencyGbp:2 }} deposit &amp; reserve car
+            </button>
+          }
+        </form>
+      </div>
+
+      <aside class="summary">
+        <h2>What you pay</h2>
+        <dl>
+          <div>
+            <dt>Vehicle price</dt>
+            <dd>{{ totals().subtotal | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Escrow deposit</dt>
+            <dd>{{ totals().deposit | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Service charge</dt>
+            <dd>{{ totals().serviceCharge | currencyGbp:2 }}</dd>
+          </div>
+          <div class="due">
+            <dt>Due now</dt>
+            <dd>{{ totals().amountDueNow | currencyGbp:2 }}</dd>
+          </div>
+          <div>
+            <dt>Remainder at meetup</dt>
+            <dd>{{ totals().remainder | currencyGbp:2 }}</dd>
+          </div>
+          <div class="full">
+            <dt>Full total (car + fees)</dt>
+            <dd>{{ totals().totalWithFees | currencyGbp:2 }}</dd>
+          </div>
+        </dl>
+
+        <div class="callout">
+          <p>
+            <strong>Due now</strong> = deposit + service charge. This reserves the car and removes
+            it from “for sale”.
+          </p>
+          <p>
+            If the deposit isn’t completed, the car is not reserved and remains (or returns) on
+            sale.
+          </p>
+        </div>
+
+        <p class="tiers">{{ feeCopy }}</p>
+        <a routerLink="/cart">← Back to cart</a>
+      </aside>
+    </div>
+  }
+</div>

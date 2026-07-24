@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: autodeals-api
+  profiles:
+    active: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          preferred_enum_jdbc_type: VARCHAR
+  cloud:
+    gcp:
+      core:
+        enabled: false
+      pubsub:
+        enabled: false
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+autodeals:
+  jwt:
+    secret: AutodealsDevSecretKeyThatIsLongEnoughForHs256SigningAlgorithm2026!!
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
+  stripe:
+    api-key: ${STRIPE_API_KEY:sk_test_placeholder}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+  fees:
+    commission-percent: 2.5
+  gcp:
+    pubsub:
+      enabled: false
+      topic: auction-events
+  redis:
+    # Set true when Redis is available (docker-compose). When false, InMemoryAuctionCache is used.
+    enabled: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

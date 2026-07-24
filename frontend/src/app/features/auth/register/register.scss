@@ -1,0 +1,56 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    linear-gradient(145deg, rgba(7, 38, 54, 0.9), rgba(0, 163, 161, 0.45)),
+    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=80')
+      center/cover;
+}
+
+form {
+  width: min(460px, 100%);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 1.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+app-brand-logo {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+.sub,
+.switch {
+  color: var(--ad-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.error {
+  color: #b42318;
+}
+
+a {
+  color: var(--ad-accent);
+}

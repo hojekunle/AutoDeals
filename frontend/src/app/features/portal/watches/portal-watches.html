@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="head">
+    <h2>My watches</h2>
+    <a mat-stroked-button routerLink="/search">Find more cars</a>
+  </div>
+
+  @if (loading()) {
+    <app-loading-spinner label="Loading watchlist…" />
+  } @else if (!items().length) {
+    <app-empty-state
+      title="No watched vehicles"
+      message="Save cars you like from search or vehicle pages."
+      actionLabel="Browse search"
+      actionLink="/search"
+    />
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of items(); track v.id) {
+            <tr>
+              <td class="vehicle">
+                <img [src]="v.imageUrls[0]" [alt]="v.title" />
+                <div>
+                  <strong>{{ v.title }}</strong>
+                  <small>{{ v.year }} · {{ v.city || 'UK' }}</small>
+                </div>
+              </td>
+              <td>{{ v.price | currencyGbp }}</td>
+              <td><mat-chip>{{ v.status | titlecase }}</mat-chip></td>
+              <td class="actions">
+                <a mat-stroked-button [routerLink]="['/vehicles', v.id]">View</a>
+                <button mat-button type="button" (click)="remove(v.id)">Remove</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,26 @@
+@if (analytics.loading() && !analytics.userMetrics()) {
+  <app-loading-spinner label="Loading dashboard…" />
+} @else if (analytics.userMetrics(); as m) {
+  <div class="dash">
+    <div class="metrics">
+      <app-metric-card label="Active listings" [value]="'' + m.activeListings" icon="directions_car" />
+      <app-metric-card label="Sold" [value]="'' + m.soldListings" icon="sell" />
+      <app-metric-card
+        label="Active bids"
+        [value]="'' + m.activeBids"
+        [hint]="'Winning: ' + m.winningBids"
+        icon="gavel"
+      />
+      <app-metric-card label="Total spent" [value]="m.totalSpent | currencyGbp" icon="payments" />
+      <app-metric-card label="Total earned" [value]="m.totalEarned | currencyGbp" icon="trending_up" />
+      <app-metric-card label="Open orders" [value]="'' + m.openOrders" icon="receipt_long" />
+    </div>
+
+    <section class="chart-panel">
+      <h2>Views over time</h2>
+      <div class="chart">
+        <canvas baseChart [data]="chartData()" [options]="chartOptions" type="line"></canvas>
+      </div>
+    </section>
+  </div>
+}

@@ -1,0 +1,73 @@
+# Local profile: H2 in-memory by default.
+# To use PostgreSQL + Redis from docker-compose:
+#   1. docker compose up -d
+#   2. Set SPRING_DATASOURCE_* env vars or uncomment postgres block below
+#   3. Set autodeals.redis.enabled=true
+#
+# Redis: when autodeals.redis.enabled=false (default), InMemoryAuctionCache is used
+# so the app starts without a Redis connection.
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:autodeals;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        type:
+          preferred_enum_jdbc_type: VARCHAR
+  # Exclude Redis + GCP auto-config for zero-dependency local boot
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - com.google.cloud.spring.autoconfigure.core.GcpContextAutoConfiguration
+      - com.google.cloud.spring.autoconfigure.pubsub.GcpPubSubAutoConfiguration
+  cloud:
+    gcp:
+      core:
+        enabled: false
+      pubsub:
+        enabled: false
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+autodeals:
+  redis:
+    enabled: false
+
+# --- PostgreSQL via docker-compose (uncomment and disable H2 above) ---
+# spring:
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/autodeals
+#     username: autodeals
+#     password: autodeals
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     database-platform: org.hibernate.dialect.PostgreSQLDialect
+#   data:
+#     redis:
+#       host: localhost
+#       port: 6379
+#   autoconfigure:
+#     exclude: []
+# autodeals:
+#   redis:
+#     enabled: true

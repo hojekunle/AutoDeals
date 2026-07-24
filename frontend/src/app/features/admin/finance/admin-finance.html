@@ -1,0 +1,18 @@
+@if (analytics.loading() && !analytics.adminMetrics()) {
+  <app-loading-spinner />
+} @else if (analytics.adminMetrics(); as m) {
+  <div class="page">
+    <h2>Financial reporting</h2>
+    <div class="metrics">
+      <app-metric-card label="GMV" [value]="m.grossMerchandiseValue | currencyGbp" icon="storefront" />
+      <app-metric-card label="Platform revenue" [value]="m.platformRevenue | currencyGbp" icon="account_balance" />
+      <app-metric-card label="MRR" [value]="m.mrr | currencyGbp" icon="autorenew" />
+    </div>
+    <section>
+      <h3>Revenue over time</h3>
+      <div class="chart">
+        <canvas baseChart type="line" [data]="revenueChart()" [options]="options"></canvas>
+      </div>
+    </section>
+  </div>
+}

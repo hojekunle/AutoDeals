@@ -1,0 +1,127 @@
+<div class="page">
+  <header>
+    <h1>Car auctions</h1>
+    <p>
+      Bid live now, or browse upcoming lots with confirmed go-live windows. New auctions need reviewer
+      approval before they appear here.
+    </p>
+  </header>
+
+  <mat-tab-group [(selectedIndex)]="selectedTab" animationDuration="200ms">
+    <mat-tab label="Live now">
+      @if (!auctions.auctions().length) {
+        <app-empty-state title="No live auctions" message="Check Upcoming for approved lots waiting to start." />
+      } @else {
+        <div class="list">
+          @for (a of auctions.auctions(); track a.id) {
+            <article class="lot">
+              <app-image-gallery
+                [images]="a.imageUrls"
+                [alt]="a.listingTitle"
+                [compact]="true"
+              />
+              <div class="body">
+                <mat-chip>{{ a.status }}</mat-chip>
+                <h2>{{ a.listingTitle }}</h2>
+                <p class="seller">{{ a.sellerName }}</p>
+                <dl class="specs">
+                  @if (a.year) {
+                    <div><dt>Year</dt><dd>{{ a.year }}</dd></div>
+                  }
+                  @if (a.mileage != null) {
+                    <div><dt>Mileage</dt><dd>{{ a.mileage | mileage }}</dd></div>
+                  }
+                  @if (a.fuelType) {
+                    <div><dt>Fuel</dt><dd>{{ a.fuelType | titlecase }}</dd></div>
+                  }
+                  @if (a.bodyType) {
+                    <div><dt>Body</dt><dd>{{ a.bodyType | titlecase }}</dd></div>
+                  }
+                  @if (a.transmission) {
+                    <div><dt>Gearbox</dt><dd>{{ a.transmission | titlecase }}</dd></div>
+                  }
+                  @if (a.previousOwners != null) {
+                    <div><dt>Owners</dt><dd>{{ a.previousOwners }}</dd></div>
+                  }
+                  @if (a.colour) {
+                    <div><dt>Colour</dt><dd>{{ a.colour }}</dd></div>
+                  }
+                  @if (a.city) {
+                    <div><dt>Location</dt><dd>{{ a.city }}</dd></div>
+                  }
+                </dl>
+                <p>
+                  Current
+                  <strong>{{ (a.currentHighestBid || a.startingBid) | currencyGbp }}</strong>
+                  · {{ a.bidCount }} bids
+                </p>
+                <a mat-flat-button color="primary" [routerLink]="['/auctions', a.id]">Enter room</a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </mat-tab>
+
+    <mat-tab label="Upcoming">
+      @if (!auctions.upcoming().length) {
+        <app-empty-state
+          title="No upcoming auctions"
+          message="Approved auctions with a future go-live time will show here."
+        />
+      } @else {
+        <div class="list">
+          @for (a of auctions.upcoming(); track a.id) {
+            <article class="lot upcoming">
+              <app-image-gallery
+                [images]="a.imageUrls"
+                [alt]="a.listingTitle"
+                [compact]="true"
+              />
+              <div class="body">
+                <mat-chip color="accent">Goes live {{ a.startTime | date: 'medium' }}</mat-chip>
+                <h2>{{ a.listingTitle }}</h2>
+                <p class="seller">{{ a.sellerName }}</p>
+                <dl class="specs">
+                  @if (a.year) {
+                    <div><dt>Year</dt><dd>{{ a.year }}</dd></div>
+                  }
+                  @if (a.mileage != null) {
+                    <div><dt>Mileage</dt><dd>{{ a.mileage | mileage }}</dd></div>
+                  }
+                  @if (a.fuelType) {
+                    <div><dt>Fuel</dt><dd>{{ a.fuelType | titlecase }}</dd></div>
+                  }
+                  @if (a.bodyType) {
+                    <div><dt>Body</dt><dd>{{ a.bodyType | titlecase }}</dd></div>
+                  }
+                  @if (a.transmission) {
+                    <div><dt>Gearbox</dt><dd>{{ a.transmission | titlecase }}</dd></div>
+                  }
+                  @if (a.previousOwners != null) {
+                    <div><dt>Owners</dt><dd>{{ a.previousOwners }}</dd></div>
+                  }
+                  @if (a.colour) {
+                    <div><dt>Colour</dt><dd>{{ a.colour }}</dd></div>
+                  }
+                  @if (a.city) {
+                    <div><dt>Location</dt><dd>{{ a.city }}</dd></div>
+                  }
+                </dl>
+                <p>
+                  Starting bid
+                  <strong>{{ a.startingBid | currencyGbp }}</strong>
+                  · Ends {{ a.endTime | date: 'medium' }}
+                </p>
+                @if (a.reviewedByName) {
+                  <p class="review">Approved by {{ a.reviewedByName }}</p>
+                }
+                <a mat-stroked-button color="primary" [routerLink]="['/auctions', a.id]">View details</a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </mat-tab>
+  </mat-tab-group>
+</div>

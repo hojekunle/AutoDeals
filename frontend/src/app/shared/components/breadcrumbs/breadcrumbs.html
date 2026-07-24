@@ -1,0 +1,18 @@
+@if (visible()) {
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      @for (crumb of crumbs(); track crumb.label + (crumb.url || 'current'); let last = $last) {
+        <li>
+          @if (!last && crumb.url) {
+            <a [routerLink]="crumb.url">{{ crumb.label }}</a>
+          } @else {
+            <span aria-current="page">{{ crumb.label }}</span>
+          }
+          @if (!last) {
+            <mat-icon aria-hidden="true">chevron_right</mat-icon>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}

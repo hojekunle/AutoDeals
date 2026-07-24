@@ -1,0 +1,54 @@
+@if (!vehicle()) {
+  <app-loading-spinner label="Loading vehicle…" />
+} @else {
+  <div class="detail">
+    <app-image-gallery [images]="vehicle()!.imageUrls" [alt]="vehicle()!.title" />
+
+    <aside class="panel">
+      <p class="seller">{{ vehicle()!.sellerName }}</p>
+      <h1>{{ vehicle()!.title }}</h1>
+      <app-price-display [price]="vehicle()!.price" size="lg" />
+      <div class="actions">
+        <button mat-flat-button color="accent" type="button" (click)="addToCart()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to cart
+        </button>
+        @if (inCart()) {
+          <a mat-stroked-button color="primary" routerLink="/cart">
+            <mat-icon>shopping_cart</mat-icon>
+            View cart ({{ cart.itemCount() }})
+          </a>
+          <a mat-flat-button color="primary" routerLink="/checkout">
+            <mat-icon>payment</mat-icon>
+            Checkout
+          </a>
+        }
+        <button mat-stroked-button type="button" (click)="watch()">
+          <mat-icon>visibility</mat-icon>
+          Watch
+        </button>
+        <button mat-button type="button" (click)="report()">Report</button>
+      </div>
+      <dl class="specs">
+        <div><dt>Year</dt><dd>{{ vehicle()!.year }}</dd></div>
+        <div><dt>Mileage</dt><dd>{{ vehicle()!.mileage | mileage }}</dd></div>
+        <div><dt>Fuel</dt><dd>{{ vehicle()!.fuelType | titlecase }}</dd></div>
+        <div><dt>Gearbox</dt><dd>{{ vehicle()!.transmission | titlecase }}</dd></div>
+        <div><dt>Body</dt><dd>{{ vehicle()!.bodyType | titlecase }}</dd></div>
+        <div><dt>Colour</dt><dd>{{ vehicle()!.colour || '—' }}</dd></div>
+        <div><dt>Doors / seats</dt><dd>{{ vehicle()!.doors || '—' }} / {{ vehicle()!.seats || '—' }}</dd></div>
+        <div><dt>Location</dt><dd>{{ vehicle()!.city }}, {{ vehicle()!.postcode }}</dd></div>
+        <div><dt>MOT</dt><dd>{{ vehicle()!.motExpiry ? (vehicle()!.motExpiry | date: 'MMM yyyy') : '—' }}</dd></div>
+        <div><dt>Owners</dt><dd>{{ vehicle()!.previousOwners ?? '—' }}</dd></div>
+      </dl>
+      <a routerLink="/search">← Back to search</a>
+    </aside>
+
+    <section class="desc">
+      <h2>Description</h2>
+      <p>{{ vehicle()!.description }}</p>
+      <h2>Seller</h2>
+      <p>{{ vehicle()!.sellerName }} · {{ vehicle()!.viewCount }} views on this listing</p>
+    </section>
+  </div>
+}

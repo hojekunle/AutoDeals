@@ -1,0 +1,26 @@
+<div class="page">
+  <h2>Your active bids</h2>
+  @if (!lots().length) {
+    <app-empty-state
+      title="No active bids"
+      message="Join a live auction to place bids."
+      actionLabel="View auctions"
+      actionLink="/auctions"
+    />
+  } @else {
+    <div class="list">
+      @for (a of lots(); track a.id) {
+        <article>
+          <div>
+            <h3>{{ a.listingTitle }}</h3>
+            <p>
+              Your interest · current {{ (a.currentHighestBid || a.startingBid) | currencyGbp }} ·
+              {{ a.bidCount }} bids
+            </p>
+          </div>
+          <a mat-flat-button color="accent" [routerLink]="['/auctions', a.id]">Continue bidding</a>
+        </article>
+      }
+    </div>
+  }
+</div>

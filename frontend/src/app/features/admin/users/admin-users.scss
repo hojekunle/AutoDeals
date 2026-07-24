@@ -1,0 +1,20 @@
+.page {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  padding: 1rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+table {
+  width: 100%;
+  background: transparent;
+}
+
+.banned {
+  background: #fde8e8 !important;
+}

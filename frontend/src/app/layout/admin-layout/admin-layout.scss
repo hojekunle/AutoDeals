@@ -1,0 +1,84 @@
+.admin-shell {
+  min-height: 100vh;
+  background: #071821;
+}
+
+.side {
+  width: 260px;
+  background: linear-gradient(180deg, #0b3d5c 0%, #072636 100%);
+  color: #fff;
+  border: none;
+  padding: 1rem 0.5rem;
+  --mdc-list-list-item-label-text-color: #fff;
+  --mdc-list-list-item-leading-icon-color: #fff;
+  --mat-list-list-item-label-text-color: #fff;
+  --mat-list-list-item-leading-icon-color: #fff;
+}
+
+.brand {
+  padding: 0.75rem 1rem 1.25rem;
+}
+
+.side a,
+.side .mat-mdc-list-item,
+.side .mdc-list-item__primary-text,
+.side .mat-mdc-list-item-title,
+.side .mat-mdc-list-item-unscoped-content,
+.side mat-icon {
+  color: #fff !important;
+}
+
+.side a:hover,
+.side a.active {
+  background: rgba(0, 163, 161, 0.2) !important;
+  color: #fff !important;
+}
+
+.side a.active mat-icon,
+.side a:hover mat-icon {
+  color: #fff !important;
+}
+
+.back {
+  display: block;
+  margin: 1.5rem 1rem;
+  color: #9fe3e1;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.topbar {
+  background: #0e2f42;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user {
+  margin-right: 0.75rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.topbar .sign-out {
+  --mdc-outlined-button-label-text-color: #fff;
+  --mdc-outlined-button-outline-color: rgba(255, 255, 255, 0.78);
+  color: #fff !important;
+  font-weight: 600;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.topbar .sign-out:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff !important;
+}
+
+.page {
+  padding: 1.5rem;
+  background: #f3f7f9;
+  min-height: calc(100vh - 64px);
+}

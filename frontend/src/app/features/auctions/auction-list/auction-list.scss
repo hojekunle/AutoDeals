@@ -1,0 +1,101 @@
+.page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 1.5rem auto 2.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--ad-font-display);
+  color: var(--ad-primary);
+}
+
+header p {
+  color: var(--ad-muted);
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.review {
+  margin: 0;
+  color: var(--ad-accent);
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .mat-mdc-tab-body-content {
+  overflow: visible;
+}
+
+.lot {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 1rem;
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  overflow: hidden;
+  padding: 0.85rem;
+}
+
+.body {
+  padding: 0.15rem 0.35rem 0.35rem 0;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--ad-font-display);
+  font-size: 1.2rem;
+}
+
+.seller {
+  margin: 0;
+  color: var(--ad-muted);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.85rem;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.specs div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.specs dt {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ad-muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ad-primary);
+  font-size: 0.92rem;
+}
+
+a[mat-flat-button],
+a[mat-stroked-button] {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 800px) {
+  .lot {
+    grid-template-columns: 1fr;
+  }
+
+  .body {
+    padding: 0;
+  }
+}

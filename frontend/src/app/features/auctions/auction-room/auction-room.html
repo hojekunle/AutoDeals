@@ -1,0 +1,147 @@
+@if (!auction()) {
+  <app-loading-spinner label="Opening auction room…" />
+} @else {
+  <div class="room">
+    <div class="visual">
+      <app-image-gallery [images]="auction()!.imageUrls" [alt]="auction()!.listingTitle" />
+      <div class="live">
+        @if (isLive()) {
+          <span [class.on]="connected()">{{ connected() ? 'Live feed connected' : 'Reconnecting…' }}</span>
+          <strong>{{ remaining() }}</strong>
+        } @else if (isUpcoming()) {
+          <span class="upcoming-badge">Upcoming</span>
+          <strong>Goes live {{ auction()!.startTime | date: 'medium' }}</strong>
+        } @else {
+          <span>{{ auction()!.status }}</span>
+          <strong>Ended {{ auction()!.endTime | date: 'medium' }}</strong>
+        }
+      </div>
+    </div>
+
+    <aside class="bid-panel">
+      <a routerLink="/auctions">← All auctions</a>
+      <h1>{{ auction()!.listingTitle }}</h1>
+      <p class="seller">{{ auction()!.sellerName }}</p>
+
+      <dl class="specs">
+        @if (auction()!.year) {
+          <div><dt>Year</dt><dd>{{ auction()!.year }}</dd></div>
+        }
+        @if (auction()!.mileage != null) {
+          <div><dt>Mileage</dt><dd>{{ auction()!.mileage | mileage }}</dd></div>
+        }
+        @if (auction()!.fuelType) {
+          <div><dt>Fuel</dt><dd>{{ auction()!.fuelType | titlecase }}</dd></div>
+        }
+        @if (auction()!.transmission) {
+          <div><dt>Gearbox</dt><dd>{{ auction()!.transmission | titlecase }}</dd></div>
+        }
+        @if (auction()!.bodyType) {
+          <div><dt>Body</dt><dd>{{ auction()!.bodyType | titlecase }}</dd></div>
+        }
+        @if (auction()!.colour) {
+          <div><dt>Colour</dt><dd>{{ auction()!.colour }}</dd></div>
+        }
+        @if (auction()!.doors || auction()!.seats) {
+          <div>
+            <dt>Doors / seats</dt>
+            <dd>{{ auction()!.doors || '—' }} / {{ auction()!.seats || '—' }}</dd>
+          </div>
+        }
+        @if (auction()!.previousOwners != null) {
+          <div><dt>Owners</dt><dd>{{ auction()!.previousOwners }}</dd></div>
+        }
+        @if (auction()!.city) {
+          <div>
+            <dt>Location</dt>
+            <dd>{{ auction()!.city }}{{ auction()!.postcode ? ', ' + auction()!.postcode : '' }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="stats">
+        @if (isLive()) {
+          <div>
+            <span>Highest bid</span>
+            <strong>{{ highestBid() | currencyGbp }}</strong>
+          </div>
+          <div>
+            <span>Bids</span>
+            <strong>{{ bidCount() }}</strong>
+          </div>
+          <div>
+            <span>Ends</span>
+            <strong>{{ endsAt() | date: 'short' }}</strong>
+          </div>
+        } @else {
+          <div>
+            <span>Starting bid</span>
+            <strong>{{ auction()!.startingBid | currencyGbp }}</strong>
+          </div>
+          <div>
+            <span>Go live</span>
+            <strong>{{ auction()!.startTime | date: 'medium' }}</strong>
+          </div>
+          <div>
+            <span>Ends</span>
+            <strong>{{ auction()!.endTime | date: 'medium' }}</strong>
+          </div>
+        }
+      </div>
+
+      @if (isLive()) {
+        @if (auth.isAuthenticated()) {
+          <form class="bid-form" (ngSubmit)="placeBid()">
+            <mat-form-field appearance="outline">
+              <mat-label>Your bid (GBP)</mat-label>
+              <input matInput type="number" [formControl]="amount" />
+            </mat-form-field>
+            <button mat-flat-button color="accent" type="submit" [disabled]="amount.invalid">
+              Place bid
+            </button>
+          </form>
+          <p class="hint">Min next bid {{ auction()!.minimumNextBid | currencyGbp }}</p>
+        } @else {
+          <div class="upcoming-note">
+            <p>Sign in to place a bid on this live auction.</p>
+            <a mat-flat-button color="accent" routerLink="/auth/login" [queryParams]="{ returnUrl: '/auctions/' + auction()!.id }">
+              Sign in to bid
+            </a>
+          </div>
+        }
+      } @else if (isUpcoming()) {
+        <div class="upcoming-note">
+          <p>This lot is not open for bidding yet.</p>
+          <p>
+            Bidding opens on <strong>{{ auction()!.startTime | date: 'fullDate' }}</strong> at
+            <strong>{{ auction()!.startTime | date: 'shortTime' }}</strong>. It will move to Live
+            automatically at that time.
+          </p>
+        </div>
+      }
+    </aside>
+
+    <section class="history">
+      @if (auction()!.description) {
+        <h2>About this car</h2>
+        <p class="desc">{{ auction()!.description }}</p>
+      }
+      <h2>{{ isLive() ? 'Bid history' : 'Bidding' }}</h2>
+      @if (isLive()) {
+        <ul>
+          @for (b of bids(); track b.id) {
+            <li>
+              <span>{{ b.bidderName }}</span>
+              <strong>{{ b.amount | currencyGbp }}</strong>
+              <time>{{ b.placedAt | date: 'shortTime' }}</time>
+            </li>
+          } @empty {
+            <li class="empty">No bids yet — be the first.</li>
+          }
+        </ul>
+      } @else {
+        <p class="empty">Bid history appears once the auction goes live.</p>
+      }
+    </section>
+  </div>
+}
